@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#041526" />
+    <title>Historia de encuentros y despedidas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="experience">
+      <aside class="logbook" aria-label="Bitácora de observación">
+        <header>
+          <p class="eyebrow">HISTORIA DE</p>
+          <h1>ENCUENTROS<br />Y DESPEDIDAS</h1>
+          <p class="location">ACAPULCO, GUERRERO<br />PACÍFICO MEXICANO</p>
+        </header>
+
+        <section class="reading" aria-live="polite">
+          <p id="dayReadout" class="day">DÍA 01 / 30</p>
+          <p>FASE LUNAR: <span id="phaseReadout">LUNA NUEVA</span></p>
+          <p>NIVEL: <span id="levelReadout">0.86 m · SUBIENDO</span></p>
+        </section>
+
+        <ol id="timeline" class="timeline" aria-label="Secuencia de 30 días"></ol>
+
+        <footer>
+          <p id="timeReadout">OBSERVACIÓN 00:00 / 02:00</p>
+          <p class="source">MUESTRA SINTÉTICA · DATOS MAREOGRÁFICOS REEMPLAZABLES</p>
+        </footer>
+      </aside>
+
+      <section class="water-field" aria-label="Campo de mareas interactivo">
+        <svg class="ambient-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wave wave-deep" d="M-160 475 C110 350 270 600 525 470 S910 350 1160 490 S1440 600 1600 430" />
+          <path class="wave wave-cobalt" d="M-160 535 C120 390 300 640 580 505 S945 415 1175 550 S1435 640 1600 500" />
+          <path class="wave wave-blue" d="M-160 610 C90 460 355 710 620 565 S960 470 1200 620 S1450 710 1600 560" />
+          <path class="wave wave-cyan" d="M-160 680 C145 545 350 760 640 635 S990 560 1215 700 S1450 770 1600 640" />
+          <path class="wave wave-ice" d="M-160 755 C80 625 380 840 650 710 S970 650 1225 760 S1450 850 1600 710" />
+        </svg>
+        <canvas id="tideCanvas"></canvas>
+        <div id="cameraIndicator" class="camera-indicator">CÁMARA · INACTIVA</div>
+        <video id="camera" autoplay muted playsinline></video>
+        <p id="continuityMessage" class="continuity-message">INCLUSO CUANDO DEJAS DE MOVERTE,<br />EL CICLO CONTINÚA.</p>
+        <div id="tideMicrotext" class="tide-microtext" aria-live="polite"></div>
+        <div class="instructions">
+          <span>HAZ CLIC Y PERMITE LA CÁMARA</span>
+          <span>EL CUERPO PERTURBA; LA MAREA RECUERDA</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
